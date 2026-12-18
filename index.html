@@ -4,106 +4,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MY AI - مساعدك الذكي</title>
+<title>MY AI</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080d18;color:white;
+ margin:0;background:#080d18;color:#fff;
  font-family:Arial,sans-serif;
  min-height:100vh;
 }
 header{
- padding:20px;background:#101a2b;
- border-bottom:1px solid #1c3455;
- display:flex;justify-content:space-between;
- align-items:center;
+ height:65px;padding:0 18px;
+ background:#101a2b;border-bottom:1px solid #203653;
+ display:flex;align-items:center;justify-content:space-between;
 }
 .logo{font-size:25px;font-weight:bold;color:#36aaff}
 .logo span{color:white}
-.status{color:#62d6a4;font-size:12px}
-main{
- max-width:800px;margin:auto;padding:35px 18px;
-}
-.welcome{text-align:center;margin:55px 0 35px}
+.status{font-size:12px;color:#62d6a4}
+main{max-width:850px;margin:auto;padding:20px 15px 150px}
+.welcome{text-align:center;margin:65px 0 35px}
 .orb{
- width:85px;height:85px;margin:auto auto 20px;
+ width:75px;height:75px;margin:auto auto 20px;
  border-radius:50%;
  background:radial-gradient(circle,#54caff,#1254a8,#07152d);
  box-shadow:0 0 35px #168bff;
 }
-h1{font-size:29px}
+h1{font-size:29px;margin-bottom:10px}
 .welcome p{color:#93a9c5}
+.model-box{
+ background:#101a2b;border:1px solid #294568;
+ padding:13px;border-radius:14px;margin:25px 0;
+}
+.model-box label{display:block;color:#9db8d5;margin-bottom:9px}
+select{
+ width:100%;padding:13px;background:#172941;
+ color:white;border:1px solid #315477;border-radius:10px;
+ font-size:15px;
+}
 .tools{
  display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin:30px 0;
+ gap:10px;margin:25px 0;
 }
 .tool{
  background:#111e32;border:1px solid #244365;
  border-radius:13px;padding:17px 5px;
  text-align:center;color:#b9dfff;
 }
+#messages{margin:25px 0}
+.message{
+ padding:14px;margin:12px 0;
+ background:#14243a;border-radius:13px;
+ line-height:1.8;overflow-wrap:anywhere;
+}
+.message.user{border-right:3px solid #168bff}
+.message.ai{border-right:3px solid #62d6a4}
 .chat{
- background:#101a2b;border:1px solid #294568;
- border-radius:18px;padding:12px;
- position:sticky;bottom:12px;
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101a2b;border-top:1px solid #294568;
+ padding:13px;z-index:5;
 }
+.chat-inner{max-width:850px;margin:auto}
 textarea{
- width:100%;background:transparent;color:white;
- border:0;outline:0;resize:none;font-size:16px;
- min-height:65px;
+ width:100%;background:#172941;color:white;
+ border:1px solid #294568;border-radius:12px;
+ padding:13px;outline:0;resize:none;
+ font-size:16px;min-height:65px;
 }
-.actions{display:flex;justify-content:space-between;align-items:center}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 button{
  background:#087fe8;color:white;border:0;
- padding:12px 20px;border-radius:12px;
- font-size:15px;
+ padding:12px 22px;border-radius:12px;
+ font-size:15px;cursor:pointer;
 }
-#messages{margin-bottom:25px}
-.message{
- padding:14px;margin:10px 0;
- background:#14243a;border-radius:12px;
- line-height:1.7;overflow-wrap:anywhere;
-}
-footer{text-align:center;color:#62748e;padding:25px;font-size:12px}
+button:disabled{opacity:.5}
+.note{color:#8198b5;font-size:11px;text-align:center;margin-top:9px}
+footer{text-align:center;color:#62748e;padding:20px;font-size:12px}
+@media(max-width:400px){h1{font-size:24px}.tool{font-size:13px}}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">MY <span>AI</span></div>
  <div class="status">● مساعدك الذكي</div>
 </header>
+
 <main>
- <section class="welcome">
+ <section class="welcome" id="welcome">
   <div class="orb"></div>
   <h1>مرحباً بك في MY AI</h1>
-  <p>مساعدك الذكي.. أفكارك تبدأ من هنا</p>
+  <p>عالم جديد من الذكاء الاصطناعي يبدأ هنا</p>
  </section>
+
+ <div class="model-box">
+  <label>🧠 اختر نموذج الذكاء الاصطناعي</label>
+  <select id="model">
+   <option value="shannon">Shannon AI</option>
+   <option value="gemini" disabled>Gemini - قريباً</option>
+   <option value="gpt" disabled>GPT - قريباً</option>
+  </select>
+ </div>
+
  <div class="tools">
   <div class="tool">💬<br>محادثة</div>
-  <div class="tool">🎨<br>إنشاء صور</div>
-  <div class="tool">💻<br>برمجة</div>
+  <div class="tool">🎨<br>إنشاء صور قريباً</div>
+  <div class="tool">💻<br>مساعدة برمجية</div>
  </div>
+
  <div id="messages"></div>
- <div class="chat">
+</main>
+
+<div class="chat">
+ <div class="chat-inner">
   <textarea id="prompt" placeholder="اكتب رسالتك هنا..."></textarea>
   <div class="actions">
    <span>✨ MY AI</span>
-   <button onclick="sendMessage()">إرسال ↑</button>
+   <button id="send" onclick="sendMessage()">إرسال ↑</button>
   </div>
+  <div class="note">نسخة تجريبية - سيتم تفعيل الاتصال بالذكاء الاصطناعي لاحقاً</div>
  </div>
-</main>
+</div>
+
 <footer>MY AI · مشروعك يبدأ الآن</footer>
+
 <script>
+function addMessage(text,type){
+ const box=document.createElement('div');
+ box.className='message '+type;
+ box.textContent=(type==='user'?'أنت: ':'MY AI: ')+text;
+ document.getElementById('messages').appendChild(box);
+}
+
 function sendMessage(){
  const input=document.getElementById('prompt');
  const value=input.value.trim();
  if(!value)return;
- const box=document.createElement('div');
- box.className='message';
- box.textContent='أنت: '+value;
- document.getElementById('messages').appendChild(box);
+
+ addMessage(value,'user');
+ addMessage('واجهة MY AI جاهزة! الاتصال الفعلي بـ Shannon AI لم يتم تفعيله بعد.','ai');
+
  input.value='';
+ document.getElementById('welcome').style.display='none';
 }
 </script>
+
 </body>
 </html>
