@@ -126,26 +126,63 @@ footer{text-align:center;color:#62748e;padding:20px;font-size:12px}
 
 <footer>MY AI · مشروعك يبدأ الآن</footer>
 
+
 <script>
-function addMessage(text,type){
- const box=document.createElement('div');
- box.className='message '+type;
- box.textContent=(type==='user'?'أنت: ':'MY AI: ')+text;
- document.getElementById('messages').appendChild(box);
+const BACKEND_URL = "https://my-ai-backend.abdalluhsameh360.workers.dev";
+
+function addMessage(text, type) {
+  const box = document.createElement("div");
+  box.className = "message " + type;
+  box.textContent = (type === "user" ? "أنت: " : "MY AI: ") + text;
+  document.getElementById("messages").appendChild(box);
 }
 
-function sendMessage(){
- const input=document.getElementById('prompt');
- const value=input.value.trim();
- if(!value)return;
+async function sendMessage() {
+  const input = document.getElementById("prompt");
+  const button = document.getElementById("send");
+  const value = input.value.trim();
 
- addMessage(value,'user');
- addMessage('واجهة MY AI جاهزة! الاتصال الفعلي بـ Shannon AI لم يتم تفعيله بعد.','ai');
+  if (!value || button.disabled) return;
 
- input.value='';
- document.getElementById('welcome').style.display='none';
+  addMessage(value, "user");
+  input.value = "";
+  document.getElementById("welcome").style.display = "none";
+
+  button.disabled = true;
+  button.textContent = "جاري الإرسال...";
+
+  try {
+    const response = await fetch(BACKEND_URL + "/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "حدث خطأ في السيرفر");
+    }
+
+    addMessage(data.reply, "ai");
+
+  } catch (error) {
+    addMessage(
+      "تعذر الاتصال بالسيرفر. تأكد من اتصال الإنترنت وحاول مرة أخرى.",
+      "ai"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "إرسال ↑";
+    input.focus();
+  }
 }
 </script>
+
 
 </body>
 </html>
